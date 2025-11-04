@@ -1,4 +1,4 @@
-/* public/styles.css */
+/* public/css/styles.css */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #f8f9fa;
@@ -88,4 +88,13 @@ tbody tr:hover {
     h2 {
         font-size: 1.5rem;
     }
+}
+
+.highlighted-reservation {
+    background-color: #ffeda3; /* A subtle yellow highlight */
+    transition: background-color 0.3s ease; /* Smooth transition */
+}
+
+.highlighted-reservation:hover {
+    background-color: #ffdb58; /* A slightly darker yellow on hover */
 }

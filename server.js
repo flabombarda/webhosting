@@ -97,10 +97,17 @@ app.get('/', async (req, res) => {
 
         // Function to generate HTML table rows
         function generateTableRows(reservations) {
+            const now = new Date();
+            const threeDaysFromNow = new Date(now);
+            threeDaysFromNow.setDate(now.getDate() + 3);
+
             let rows = '';
             reservations.forEach(r => {
+                const isWithinThreeDays = r.checkIn <= threeDaysFromNow;
+                const rowClass = isWithinThreeDays ? 'highlighted-reservation' : '';
+
                 rows += `
-                    <tr>
+                    <tr class="${rowClass}">
                         <td>${r.source}</td>
                         <td>${formatDate(r.checkIn)}</td>
                         <td>${formatDate(r.checkOut)}</td>
@@ -129,7 +136,7 @@ app.get('/', async (req, res) => {
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Guest Name</th>
+                                    <th>Source</th>
                                     <th>Check-In</th>
                                     <th>Check-Out</th>
                                     <th>Description</th>
@@ -146,9 +153,9 @@ app.get('/', async (req, res) => {
                             <thead>
                                 <tr>
                                     <th>Source</th>
-                                    <th>Guest Name</th>
                                     <th>Check-In</th>
                                     <th>Check-Out</th>
+                                    <th>Description</th>
                                 </tr>
                             </thead>
                             <tbody>
